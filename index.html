@@ -3,13 +3,246 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Krashnkant Chaurasia — B.Tech CSE student portfolio. Building desktop software, exploring AI/ML." />
-    <meta name="theme-color" content="#07090b" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <title>Krashnkant Chaurasia | Java and Web Developer</title>
+    <meta
+      name="description"
+      content="B.Tech CSE student at SISTec-R, Bhopal building desktop and web software. Open to internships."
+    />
+    <meta
+      name="theme-color"
+      content="#f8f5ff"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      name="theme-color"
+      content="#0b0814"
+      media="(prefers-color-scheme: dark)"
+    />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Krashnkant Chaurasia" />
+    <meta property="og:locale" content="en_US" />
+    <meta
+      property="og:title"
+      content="Krashnkant Chaurasia | Java and Web Developer"
+    />
+    <meta
+      property="og:description"
+      content="B.Tech CSE student at SISTec-R, Bhopal building desktop and web software. Open to internships."
+    />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary" />
+    <meta
+      name="twitter:title"
+      content="Krashnkant Chaurasia | Java and Web Developer"
+    />
+    <meta
+      name="twitter:description"
+      content="B.Tech CSE student at SISTec-R, Bhopal building desktop and web software. Open to internships."
+    />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-    <title>Krashnkant Chaurasia — Portfolio</title>
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;700&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
+
+    <!-- Set theme, hero, about, work, and detail variants before first paint to prevent flash or hydration flicker -->
+    <script>
+      (function () {
+        var savedTheme = null;
+        try {
+          savedTheme = localStorage.getItem("theme");
+        } catch (e) {}
+        var theme =
+          savedTheme === "dark" || savedTheme === "light"
+            ? savedTheme
+            : window.matchMedia &&
+              window.matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light";
+        document.documentElement.setAttribute("data-theme", theme);
+        document.documentElement.style.colorScheme = theme;
+
+        var hero = null;
+        try {
+          var q = new URLSearchParams(window.location.search).get("hero");
+          if (q === "1" || q === "2" || q === "3") {
+            hero = q;
+          }
+        } catch (e) {}
+
+        if (!hero) {
+          try {
+            var savedHero = sessionStorage.getItem("heroVariant");
+            if (savedHero === "1" || savedHero === "2" || savedHero === "3") {
+              hero = savedHero;
+            }
+          } catch (e) {}
+        }
+
+        if (!hero) {
+          hero = String(Math.floor(Math.random() * 3) + 1);
+          try {
+            sessionStorage.setItem("heroVariant", hero);
+          } catch (e) {}
+        }
+
+        document.documentElement.dataset.hero = hero;
+
+        var about = null;
+        try {
+          var aq = new URLSearchParams(window.location.search).get("about");
+          if (aq === "1" || aq === "2") {
+            about = aq;
+          }
+        } catch (e) {}
+
+        if (!about) {
+          try {
+            var savedAbout = sessionStorage.getItem("aboutVariant");
+            if (savedAbout === "1" || savedAbout === "2") {
+              about = savedAbout;
+            }
+          } catch (e) {}
+        }
+
+        if (!about) {
+          about = String(Math.floor(Math.random() * 2) + 1);
+          try {
+            sessionStorage.setItem("aboutVariant", about);
+          } catch (e) {}
+        }
+
+        document.documentElement.dataset.about = about;
+
+        var work = null;
+        try {
+          var wq = new URLSearchParams(window.location.search).get("work");
+          if (wq === "1" || wq === "2" || wq === "3") {
+            work = wq;
+          }
+        } catch (e) {}
+
+        if (!work) {
+          try {
+            var savedWork = sessionStorage.getItem("workVariant");
+            if (savedWork === "1" || savedWork === "2" || savedWork === "3") {
+              work = savedWork;
+            }
+          } catch (e) {}
+        }
+
+        if (!work) {
+          work = String(Math.floor(Math.random() * 3) + 1);
+          try {
+            sessionStorage.setItem("workVariant", work);
+          } catch (e) {}
+        }
+
+        document.documentElement.dataset.work = work;
+
+        var detail = null;
+        try {
+          var dq = new URLSearchParams(window.location.search).get("detail");
+          if (dq === "1" || dq === "2") {
+            detail = dq;
+          }
+        } catch (e) {}
+
+        if (!detail) {
+          try {
+            var savedDetail = sessionStorage.getItem("detailVariant");
+            if (savedDetail === "1" || savedDetail === "2") {
+              detail = savedDetail;
+            }
+          } catch (e) {}
+        }
+
+        if (!detail) {
+          detail = String(Math.floor(Math.random() * 2) + 1);
+          try {
+            sessionStorage.setItem("detailVariant", detail);
+          } catch (e) {}
+        }
+
+        document.documentElement.dataset.detail = detail;
+
+        var skills = null;
+        try {
+          var sq = new URLSearchParams(window.location.search).get("skills");
+          if (sq === "1" || sq === "2") {
+            skills = sq;
+          }
+        } catch (e) {}
+
+        if (!skills) {
+          try {
+            var savedSkills = sessionStorage.getItem("skillsVariant");
+            if (savedSkills === "1" || savedSkills === "2") {
+              skills = savedSkills;
+            }
+          } catch (e) {}
+        }
+
+        if (!skills) {
+          skills = String(Math.floor(Math.random() * 2) + 1);
+          try {
+            sessionStorage.setItem("skillsVariant", skills);
+          } catch (e) {}
+        }
+
+        document.documentElement.dataset.skills = skills;
+
+        var certs = null;
+        try {
+          var cq = new URLSearchParams(window.location.search).get("certs");
+          if (cq === "1" || cq === "2") {
+            certs = cq;
+          }
+        } catch (e) {}
+
+        if (!certs) {
+          try {
+            var savedCerts = sessionStorage.getItem("certsVariant");
+            if (savedCerts === "1" || savedCerts === "2") {
+              certs = savedCerts;
+            }
+          } catch (e) {}
+        }
+
+        if (!certs) {
+          certs = String(Math.floor(Math.random() * 2) + 1);
+          try {
+            sessionStorage.setItem("certsVariant", certs);
+          } catch (e) {}
+        }
+
+        document.documentElement.dataset.certs = certs;
+
+        var families =
+          hero === "1"
+            ? "Instrument+Serif:ital@0;1&family=Inter:wght@400;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;700"
+            : "Inter:wght@400;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;700";
+        var fl = document.createElement("link");
+        fl.rel = "stylesheet";
+        fl.media = "print";
+        fl.href =
+          "https://fonts.googleapis.com/css2?family=" +
+          families +
+          "&display=swap";
+        fl.onload = function () {
+          fl.media = "all";
+        };
+        document.head.appendChild(fl);
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

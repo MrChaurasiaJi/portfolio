@@ -1,7 +1,9 @@
 import { FaGithub, FaLinkedin, FaInstagram } from "react-icons/fa";
 import { MdEmail } from "react-icons/md";
+import useTilt from "../hooks/useTilt";
 
 export default function Contact() {
+  const { onMove, onLeave } = useTilt({ maxDeg: 5, cssVarsOnly: true });
   return (
     <section className="section contact" id="contact">
       <div className="contact-glow" aria-hidden="true" />
@@ -37,7 +39,11 @@ export default function Contact() {
           target="_blank"
           rel="noopener noreferrer"
           className="contact-card social-card"
+          onMouseMove={onMove}
+          onMouseLeave={onLeave}
         >
+          <span className="card-spotlight-glare" aria-hidden="true" />
+          <span className="card-hairline" aria-hidden="true" />
           <div className="social-logo linkedin">
             <FaLinkedin />
           </div>
@@ -53,7 +59,11 @@ export default function Contact() {
           target="_blank"
           rel="noopener noreferrer"
           className="contact-card social-card"
+          onMouseMove={onMove}
+          onMouseLeave={onLeave}
         >
+          <span className="card-spotlight-glare" aria-hidden="true" />
+          <span className="card-hairline" aria-hidden="true" />
           <div className="social-logo github">
             <FaGithub />
           </div>
@@ -67,7 +77,11 @@ export default function Contact() {
         <a
           href="mailto:krashnkantxchauraia2007@gmail.com"
           className="contact-card social-card"
+          onMouseMove={onMove}
+          onMouseLeave={onLeave}
         >
+          <span className="card-spotlight-glare" aria-hidden="true" />
+          <span className="card-hairline" aria-hidden="true" />
           <div className="social-logo email">
             <MdEmail />
           </div>
@@ -83,7 +97,11 @@ export default function Contact() {
           target="_blank"
           rel="noopener noreferrer"
           className="contact-card social-card"
+          onMouseMove={onMove}
+          onMouseLeave={onLeave}
         >
+          <span className="card-spotlight-glare" aria-hidden="true" />
+          <span className="card-hairline" aria-hidden="true" />
           <div className="social-logo instagram">
             <FaInstagram />
           </div>
