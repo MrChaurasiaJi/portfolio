@@ -1,115 +1,122 @@
-import { FaGithub, FaLinkedin, FaInstagram } from "react-icons/fa";
-import { MdEmail } from "react-icons/md";
-import useTilt from "../hooks/useTilt";
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
+import { prefersReducedMotion } from "../hooks/useHeroShared";
+import SolarSystemBackground from "./SolarSystemBackground";
+
+const ContactVariant1 = lazy(() => import("./ContactVariant1"));
+const ContactVariant2 = lazy(() => import("./ContactVariant2"));
+
+function readInitialContactVariant() {
+  if (typeof document !== "undefined") {
+    const val = document.documentElement.dataset.contact;
+    if (val === "1" || val === "2") return val;
+  }
+  return "1";
+}
 
 export default function Contact() {
-  const { onMove, onLeave } = useTilt({ maxDeg: 5, cssVarsOnly: true });
+  const [variant] = useState(readInitialContactVariant);
+  const sectionRef = useRef(null);
+  const rafRef = useRef(0);
+
+  const [entered, setEntered] = useState(() => prefersReducedMotion());
+  const [inView, setInView] = useState(false);
+  const [tabHidden, setTabHidden] = useState(() =>
+    typeof document !== "undefined" ? document.hidden : false
+  );
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      const raf = requestAnimationFrame(() => {
+        setEntered(true);
+        setInView(true);
+      });
+      return () => cancelAnimationFrame(raf);
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setInView(entry.isIntersecting);
+        if (entry.isIntersecting) setEntered(true);
+      },
+      { rootMargin: "120px 0px", threshold: 0.05 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const onVisibility = () => setTabHidden(document.hidden);
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => {
+      document.removeEventListener("visibilitychange", onVisibility);
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    };
+  }, []);
+
+  const handlePointerMove = useCallback((e) => {
+    if (prefersReducedMotion() || e.pointerType === "touch") return;
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia &&
+      !window.matchMedia("(hover: hover) and (pointer: fine)").matches
+    ) {
+      return;
+    }
+
+    const el = sectionRef.current;
+    if (!el) return;
+    const clientX = e.clientX;
+    const clientY = e.clientY;
+
+    if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    rafRef.current = requestAnimationFrame(() => {
+      rafRef.current = 0;
+      const r = el.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      const nx = (clientX - r.left) / r.width - 0.5;
+      const ny = (clientY - r.top) / r.height - 0.5;
+      el.style.setProperty("--sys-px", `${(-nx * 28).toFixed(1)}px`);
+      el.style.setProperty("--sys-py", `${(-ny * 28).toFixed(1)}px`);
+      el.style.setProperty("--star-px", `${(nx * 12).toFixed(1)}px`);
+      el.style.setProperty("--star-py", `${(ny * 12).toFixed(1)}px`);
+    });
+  }, []);
+
+  const handlePointerLeave = useCallback(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    el.style.setProperty("--sys-px", "0px");
+    el.style.setProperty("--sys-py", "0px");
+    el.style.setProperty("--star-px", "0px");
+    el.style.setProperty("--star-py", "0px");
+  }, []);
+
   return (
-    <section className="section contact" id="contact">
-      <div className="contact-glow" aria-hidden="true" />
+    <section
+      ref={sectionRef}
+      id="contact"
+      className={`ct-section ct-section--v${variant} ${
+        entered ? "is-entered" : ""
+      }`}
+      aria-labelledby="contact-heading"
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
+    >
+      <SolarSystemBackground paused={!inView || tabHidden} />
 
-      <div className="contact-ring" aria-hidden="true">
-        <div className="orbit-planet planet-1"></div>
-        <div className="orbit-planet planet-2"></div>
-        <div className="orbit-planet planet-3"></div>
-        <div className="orbit-planet planet-4"></div>
-        <div className="orbit-planet planet-5"></div>
-        <div className="orbit-planet planet-6"></div>
-        <div className="orbit-planet planet-7"></div>
-        <div className="orbit-planet planet-8"></div>
-      </div>
+      <div className="ct-container">
+        <header className="ct-section-header">
+          <h2 className="ct-section-title" id="contact-heading">
+            Contact
+          </h2>
+          <span className="ct-section-underline" aria-hidden="true" />
+        </header>
 
-      <p className="eyebrow center">
-        <span className="eyebrow-dot" /> reach.out()
-      </p>
-
-      <h2 className="section-title contact-title">
-        Let's Build Something Amazing
-      </h2>
-
-      <p className="contact-sub">
-        Open to internships, collaborations, exciting projects and
-        opportunities in software development and AI.
-      </p>
-
-      <div className="contact-cards">
-        {/* LinkedIn */}
-        <a
-          href="https://www.linkedin.com/in/krashnkantchaurasia"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="contact-card social-card"
-          onMouseMove={onMove}
-          onMouseLeave={onLeave}
-        >
-          <span className="card-spotlight-glare" aria-hidden="true" />
-          <span className="card-hairline" aria-hidden="true" />
-          <div className="social-logo linkedin">
-            <FaLinkedin />
-          </div>
-
-          <h3>LinkedIn</h3>
-
-          <p>Let's connect professionally</p>
-        </a>
-
-        {/* GitHub */}
-        <a
-          href="https://github.com/MrChaurasiaJi"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="contact-card social-card"
-          onMouseMove={onMove}
-          onMouseLeave={onLeave}
-        >
-          <span className="card-spotlight-glare" aria-hidden="true" />
-          <span className="card-hairline" aria-hidden="true" />
-          <div className="social-logo github">
-            <FaGithub />
-          </div>
-
-          <h3>GitHub</h3>
-
-          <p>Explore my projects & code</p>
-        </a>
-
-        {/* Email */}
-        <a
-          href="mailto:krashnkantxchauraia2007@gmail.com"
-          className="contact-card social-card"
-          onMouseMove={onMove}
-          onMouseLeave={onLeave}
-        >
-          <span className="card-spotlight-glare" aria-hidden="true" />
-          <span className="card-hairline" aria-hidden="true" />
-          <div className="social-logo email">
-            <MdEmail />
-          </div>
-
-          <h3>Email</h3>
-
-          <p>Reach me directly</p>
-        </a>
-
-        {/* Instagram */}
-        <a
-          href="https://instagram.com/krashnkant2007"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="contact-card social-card"
-          onMouseMove={onMove}
-          onMouseLeave={onLeave}
-        >
-          <span className="card-spotlight-glare" aria-hidden="true" />
-          <span className="card-hairline" aria-hidden="true" />
-          <div className="social-logo instagram">
-            <FaInstagram />
-          </div>
-
-          <h3>Instagram</h3>
-
-          <p>Follow my journey</p>
-        </a>
+        <Suspense fallback={<div className="ct-reserve" aria-hidden="true" />}>
+          {variant === "1" && <ContactVariant1 />}
+          {variant === "2" && <ContactVariant2 />}
+        </Suspense>
       </div>
     </section>
   );

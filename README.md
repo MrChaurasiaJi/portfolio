@@ -111,6 +111,15 @@ This project can be deployed on:
 
 - [Netlify](https://netlify.com/)
 
+### Contact Form (Web3Forms)
+
+The contact form sends messages via [Web3Forms](https://web3forms.com/) (no backend needed):
+
+1. Create a free access key at `https://web3forms.com/` using `krashnkantxchauraia2007@gmail.com`.
+2. Copy `.env.example` to `.env` locally and set `VITE_WEB3FORMS_KEY` to your key.
+3. Add `VITE_WEB3FORMS_KEY` in **Netlify → Site configuration → Environment variables** before deploying.
+
+
 
 ---
 

@@ -226,6 +226,32 @@
 
         document.documentElement.dataset.certs = certs;
 
+        var contact = null;
+        try {
+          var ctq = new URLSearchParams(window.location.search).get("contact");
+          if (ctq === "1" || ctq === "2") {
+            contact = ctq;
+          }
+        } catch (e) {}
+
+        if (!contact) {
+          try {
+            var savedContact = sessionStorage.getItem("contactVariant");
+            if (savedContact === "1" || savedContact === "2") {
+              contact = savedContact;
+            }
+          } catch (e) {}
+        }
+
+        if (!contact) {
+          contact = String(Math.floor(Math.random() * 2) + 1);
+          try {
+            sessionStorage.setItem("contactVariant", contact);
+          } catch (e) {}
+        }
+
+        document.documentElement.dataset.contact = contact;
+
         var families =
           hero === "1"
             ? "Instrument+Serif:ital@0;1&family=Inter:wght@400;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;700"
