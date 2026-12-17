@@ -55,7 +55,7 @@ export default function SolarSystemBackground({ paused = false }) {
         ))}
       </div>
 
-      {/* Solar system centered behind the gap between columns (~60% x, 55% y) */}
+      {/* Solar system centered behind the form column (~74% x, 50% y) */}
       <div className="ct-solar-anchor">
         <div className="ct-solar-scale">
           {/* 4 concentric orbit rings (2nd and 4th dashed) */}

@@ -6,13 +6,13 @@ export default function ContactVariant2() {
   return (
     <div className="ct-v2-grid">
       <div className="ct-v2-left">
-        <header className="ct-v2-head ct-rise" style={{ "--ct-i": 0 }}>
+        <header className="ct-sub-head ct-rise" style={{ "--ct-i": 0 }}>
           <p className="ct-eyebrow">
             <span className="ct-eyebrow-dot" aria-hidden="true" />
             <span>reach.out()</span>
           </p>
 
-          <h3 className="ct-heading ct-heading--v2">
+          <h3 className="ct-heading">
             <span className="ct-heading-line">
               Have an <span className="ct-heading-grad">idea</span> in mind?
             </span>
@@ -27,7 +27,7 @@ export default function ContactVariant2() {
         <ContactCards compact />
       </div>
 
-      <ContactForm />
+      <ContactForm fillHeight />
     </div>
   );
 }

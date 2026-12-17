@@ -167,13 +167,14 @@
     inset 0 1px 0 rgba(255, 255, 255, 0.85);
   --ct-input-bg: rgba(255, 255, 255, 0.7);
   --ct-input-border: rgba(109, 63, 216, 0.22);
-  --ct-orbit-border: rgba(109, 63, 216, 0.25);
+  --ct-orbit-border: rgba(109, 63, 216, 0.22);
   --ct-planet-ring: rgba(109, 63, 216, 0.4);
-  --ct-sun-glow: 0 0 70px 18px rgba(245, 158, 11, 0.2);
-  --ct-planet-opacity: 0.72;
+  --ct-sun-glow: 0 0 70px 18px rgba(245, 158, 11, 0.16);
+  --ct-planet-opacity: 0.57;
   --ct-star-color: rgba(109, 63, 216, 0.42);
-  --ct-ambient-opacity: 0.24;
+  --ct-ambient-opacity: 0.19;
   --ct-bg-tint: #f4effe;
+  --ct-text-shadow: 0 0 24px var(--ct-bg-tint);
   --ct-error-ink: #b91c1c;
   --ct-error-bg: rgba(185, 28, 28, 0.08);
   --ct-error-border: rgba(185, 28, 28, 0.3);
@@ -347,6 +348,7 @@
   --ct-star-color: rgba(243, 239, 252, 0.72);
   --ct-ambient-opacity: 0.36;
   --ct-bg-tint: var(--bg);
+  --ct-text-shadow: none;
   --ct-error-ink: #fca5a5;
   --ct-error-bg: rgba(248, 113, 113, 0.12);
   --ct-error-border: rgba(248, 113, 113, 0.4);
@@ -7924,7 +7926,8 @@ button {
   font-weight: 500;
   letter-spacing: 0.04em;
   color: var(--muted);
-  margin-bottom: 14px;
+  margin: 0 0 14px;
+  text-shadow: var(--ct-text-shadow);
 }
 
 .ct-eyebrow-dot {
@@ -7937,17 +7940,14 @@ button {
 .ct-heading {
   font-family: "Instrument Serif", var(--font-serif);
   font-weight: 400;
-  line-height: 1.03;
-  letter-spacing: -0.015em;
+  font-size: clamp(36px, 4.4vw, 64px);
+  line-height: 1.02;
+  letter-spacing: -0.01em;
   color: var(--text);
-}
-
-.ct-heading--v1 {
-  font-size: clamp(38px, 4.6vw, 60px);
-}
-
-.ct-heading--v2 {
-  font-size: clamp(42px, 4.9vw, 70px);
+  text-align: left;
+  max-width: 100%;
+  margin: 0 0 14px;
+  text-shadow: var(--ct-text-shadow);
 }
 
 .ct-heading-line {
@@ -7959,6 +7959,7 @@ button {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  text-shadow: none;
 }
 
 .ct-heading-italic {
@@ -7967,34 +7968,32 @@ button {
 }
 
 .ct-subline {
-  margin-top: 14px;
+  margin: 0 0 28px;
   font-size: 16px;
   line-height: 1.65;
   color: var(--muted);
-  max-width: 560px;
+  max-width: 46ch;
+  text-shadow: var(--ct-text-shadow);
 }
 
-/* Variant 1 Layout: Left-aligned sub-heading matching other sections */
-.ct-v1-head {
+.ct-sub-head {
   text-align: left;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  margin-bottom: 40px;
 }
 
 .ct-v1-grid {
   display: grid;
   grid-template-columns: 1fr;
   gap: 28px;
-  align-items: start;
+  align-items: stretch;
 }
 
 .ct-v1-left {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  justify-content: center;
+  justify-content: flex-start;
 }
 
 /* Variant 2 Layout: 50/50 split */
@@ -8002,14 +8001,13 @@ button {
   display: grid;
   grid-template-columns: 1fr;
   gap: 28px;
-  align-items: start;
+  align-items: stretch;
 }
 
 .ct-v2-left {
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: 28px;
+  justify-content: flex-start;
 }
 
 /* Glass Base Surface (with non-backdrop-filter fallback) */
@@ -8031,17 +8029,15 @@ button {
   }
 }
 
-/* Contact Cards (Email full width + LinkedIn/GitHub side by side) */
+/* Contact Cards (Stacked full-width: Email, LinkedIn, GitHub) */
 .ct-cards-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  display: flex;
+  flex-direction: column;
   gap: 16px;
-  align-items: start;
 }
 
 .ct-cards-grid.is-compact {
   gap: 14px;
-  align-items: start;
 }
 
 .ct-card {
@@ -8049,8 +8045,8 @@ button {
   display: flex;
   flex-direction: row;
   align-items: center;
-  align-self: start;
   gap: 16px;
+  width: 100%;
   padding: 20px 22px;
   min-height: 96px;
   border-radius: 22px;
@@ -8064,18 +8060,15 @@ button {
 }
 
 .ct-card.is-compact {
-  flex-direction: row;
-  align-items: center;
-  gap: 12px;
-  padding: 14px 16px;
+  gap: 14px;
+  padding: 16px 20px;
   min-height: 0;
   border-radius: 18px;
 }
 
 .ct-card--email {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  display: flex;
+  flex-direction: row;
   align-items: center;
   gap: 16px;
 }
@@ -8103,12 +8096,6 @@ button {
     color 250ms ease;
 }
 
-.ct-card.is-compact .ct-card-arrow {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-}
-
 .ct-card-tile {
   width: 52px;
   height: 52px;
@@ -8124,9 +8111,9 @@ button {
 }
 
 .ct-card.is-compact .ct-card-tile {
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
 }
 
 .ct-card-body {
@@ -8141,10 +8128,6 @@ button {
   gap: 2px;
 }
 
-.ct-card.is-compact:not(.ct-card--email) .ct-card-label {
-  padding-right: 18px;
-}
-
 .ct-card-label {
   font-family: var(--font-mono);
   font-size: 11px;
@@ -8154,7 +8137,7 @@ button {
 }
 
 .ct-card.is-compact .ct-card-label {
-  font-size: 10px;
+  font-size: 11px;
 }
 
 .ct-card-value {
@@ -8164,8 +8147,6 @@ button {
   line-height: 1.3;
   color: var(--text);
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .ct-card-mailto {
@@ -8174,7 +8155,7 @@ button {
 }
 
 .ct-card.is-compact .ct-card-value {
-  font-size: 13px;
+  font-size: 15px;
 }
 
 .ct-card-mailto:hover {
@@ -8241,6 +8222,7 @@ button {
 
 /* Variant 1 Live Demos Strip */
 .ct-demos-strip {
+  margin-top: 16px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -8291,7 +8273,7 @@ button {
 }
 
 .ct-form-card.is-fill {
-  height: auto;
+  height: 100%;
 }
 
 .ct-form {
@@ -8325,12 +8307,6 @@ button {
   gap: 14px;
 }
 
-.ct-form-row.is-split {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-}
-
 .ct-field {
   display: flex;
   flex-direction: column;
@@ -8339,6 +8315,8 @@ button {
 
 .ct-field.is-grow {
   flex: 1;
+  display: flex;
+  flex-direction: column;
 }
 
 .ct-input {
@@ -8556,8 +8534,8 @@ button {
 
 .ct-solar-anchor {
   position: absolute;
-  left: 60%;
-  top: 55%;
+  left: 74%;
+  top: 50%;
   transform: translate(-50%, -50%)
     translate3d(var(--sys-px, 0px), var(--sys-py, 0px), 0);
   will-change: transform;
@@ -8793,22 +8771,14 @@ button {
 
 /* Larger desktop scale from 900px up */
 @media (min-width: 900px) {
+  .ct-heading {
+    font-size: clamp(40px, 4.4vw, 64px);
+  }
+
   .ct-v1-grid {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 40px;
-    align-items: center;
-  }
-
-  .ct-v1-left {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    justify-content: center;
-  }
-
-  .ct-v1-left .ct-cards-grid {
-    gap: 16px;
-    align-items: start;
+    align-items: stretch;
   }
 
   .ct-v1-grid .ct-card {
@@ -8837,7 +8807,7 @@ button {
   }
 
   .ct-v1-grid .ct-card--email .ct-card-value {
-    font-size: 17px;
+    font-size: 16.5px;
   }
 
   .ct-v1-grid .ct-card-action {
@@ -8858,36 +8828,18 @@ button {
   .ct-v2-grid {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 56px;
-    align-items: center;
-  }
-
-  .ct-v2-left .ct-subline {
-    font-size: 17px;
-  }
-
-  .ct-v2-grid .ct-cards-grid.is-compact {
-    gap: 16px;
-    align-items: start;
+    align-items: stretch;
   }
 
   .ct-v2-grid .ct-card.is-compact {
     padding: 18px 20px;
     gap: 14px;
-    min-height: 0;
   }
 
   .ct-v2-grid .ct-card.is-compact .ct-card-tile {
-    width: 46px;
-    height: 46px;
+    width: 44px;
+    height: 44px;
     border-radius: 13px;
-  }
-
-  .ct-v2-grid .ct-card.is-compact .ct-card-label {
-    font-size: 11px;
-  }
-
-  .ct-v2-grid .ct-card.is-compact .ct-card-value {
-    font-size: 15px;
   }
 
   .ct-form-card {
@@ -8917,11 +8869,12 @@ button {
 
 @media (min-width: 900px) and (max-width: 1180px) {
   .ct-card--email {
+    display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto;
     grid-template-areas:
       "tile label copy"
       "value value value";
-    row-gap: 14px;
+    row-gap: 12px;
   }
 
   .ct-card--email .ct-card-tile {
@@ -8943,37 +8896,6 @@ button {
   .ct-card--email .ct-copy-chip {
     grid-area: copy;
   }
-
-  .ct-v1-grid .ct-card:not(.ct-card--email) {
-    padding: 16px;
-    gap: 12px;
-  }
-
-  .ct-v1-grid .ct-card:not(.ct-card--email) .ct-card-tile {
-    width: 44px;
-    height: 44px;
-    border-radius: 13px;
-  }
-
-  .ct-v1-grid .ct-card:not(.ct-card--email) .ct-card-value {
-    font-size: 15px;
-  }
-
-  .ct-v2-grid .ct-card.is-compact:not(.ct-card--email) {
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 16px;
-    gap: 12px;
-  }
-
-  .ct-v2-grid .ct-card.is-compact:not(.ct-card--email) .ct-card-label {
-    padding-right: 22px;
-  }
-
-  .ct-v2-grid .ct-card.is-compact:not(.ct-card--email) .ct-card-value {
-    font-size: 14px;
-    white-space: nowrap;
-  }
 }
 
 @media (max-width: 899px) {
@@ -8981,9 +8903,13 @@ button {
     padding: 80px 0 72px;
   }
 
+  .ct-section-header {
+    margin-bottom: 32px;
+  }
+
   .ct-solar-anchor {
     left: 50%;
-    top: 46%;
+    top: 50%;
   }
 
   .ct-solar-scale {
@@ -8998,12 +8924,8 @@ button {
 }
 
 @media (max-width: 520px) {
-  .ct-cards-grid,
-  .ct-form-row.is-split {
-    grid-template-columns: 1fr;
-  }
-
   .ct-card--email {
+    display: grid;
     grid-template-columns: auto minmax(0, 1fr);
     grid-template-areas:
       "tile body"
@@ -9028,6 +8950,11 @@ button {
     white-space: normal;
     overflow-wrap: anywhere;
     word-break: break-word;
+  }
+
+  .ct-card-value:not(.ct-card-mailto) {
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .ct-form-card {

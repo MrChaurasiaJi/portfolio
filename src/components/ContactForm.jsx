@@ -35,7 +35,7 @@ function validateField(name, value) {
   }
 }
 
-export default function ContactForm({ splitTop = false, fillHeight = false }) {
+export default function ContactForm({ fillHeight = false }) {
   const [values, setValues] = useState(INITIAL_VALUES);
   const [errors, setErrors] = useState({});
   const [touched, setTouched] = useState({});
@@ -172,7 +172,7 @@ export default function ContactForm({ splitTop = false, fillHeight = false }) {
             />
           </div>
 
-          <div className={`ct-form-row ${splitTop ? "is-split" : ""}`}>
+          <div className="ct-form-row">
             <div className="ct-field">
               <label htmlFor="ct-name" className="sr-only">
                 Name
